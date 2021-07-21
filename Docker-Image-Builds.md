@@ -42,7 +42,7 @@ docker cp "lean-static-gpg:/gnupg" "gnupg"
 docker rm --name "lean-static-gpg"
 ```
 
-Test extracted file:
+Test extracted files:
 ```
 docker run -it --rm --volume "${PWD}/gnupg:/gnupg" "ubuntu"
 
@@ -53,3 +53,9 @@ root@...:/# ls -l /gnupg/bin
 
 root@...:/# /gnupg/bin/gpg --version
 ```
+
+Basic usage:
+```
+docker run -it --rm --volume "${PWD}/gnupg:/gnupg" --volume "${PWD}/files:files" "ubuntu"
+```
+
