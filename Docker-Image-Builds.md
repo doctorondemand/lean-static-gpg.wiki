@@ -12,7 +12,7 @@ lean-static-gpg$ docker build -t "lean-static-gpg" .
 ```bash
 lean-static-gpg$ make run
 
-lean-static-gpg$ docker run -it --rm "lean-static-gpg" --version
+lean-static-gpg$ docker run -it --rm --init "lean-static-gpg" --version
 ```
 
 Output:
