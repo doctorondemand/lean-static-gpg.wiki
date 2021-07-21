@@ -33,3 +33,23 @@ AEAD: EAX, OCB
 Hash: SHA1, RIPEMD160, SHA256, SHA384, SHA512, SHA224
 Compression: Uncompressed, ZIP, ZLIB, BZIP2
 ```
+
+## Extract Files
+To a local directory (./gnupg):
+```bash
+docker create --name "lean-static-gpg" "lean-static-gpg"
+docker cp "lean-static-gpg:/gnupg" "gnupg"
+docker rm --name "lean-static-gpg"
+```
+
+Test extracted file:
+```
+docker run -it --rm --volume "${PWD}/gnupg:/gnupg" "ubuntu"
+
+root@...:/# ls -l /gnupg/bin
+-rwxr-xr-x 1 root root ... gpg
+-rwxr-xr-x 1 root root ... gpg-agent
+...
+
+root@...:/# /gnupg/bin/gpg --version
+```
